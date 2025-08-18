@@ -68,4 +68,9 @@ dependencies {
     implementation(libs.androidx.hilt.navigation)
 
 
+    // Material 3 (includes pull-to-refresh APIs in androidx.compose.material3.pulltorefresh.*)
+    implementation("androidx.compose.material3:material3")
+
+
+
 }

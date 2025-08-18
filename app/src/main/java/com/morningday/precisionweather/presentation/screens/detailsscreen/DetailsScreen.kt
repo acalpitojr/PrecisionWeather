@@ -18,6 +18,8 @@ import com.morningday.precisionweather.domain.model.*
 import com.morningday.precisionweather.presentation.composables.DailyRowItem
 import com.morningday.precisionweather.presentation.composables.HourlyRow
 import com.morningday.precisionweather.presentation.screens.WeatherUiState
+import com.morningday.precisionweather.presentation.util.formatTemp
+import com.morningday.precisionweather.presentation.util.formatWind
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -47,7 +49,9 @@ fun DetailsScreen(
         }
     ) { inner ->
         if (weather == null) {
-            Box(Modifier.fillMaxSize().padding(inner), contentAlignment = Alignment.Center) {
+            Box(Modifier
+                .fillMaxSize()
+                .padding(inner), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         } else {
@@ -67,9 +71,15 @@ fun DetailsScreen(
                 }
 
                 when (selectedTab) {
-                    0 -> TodayTab(weather, Modifier.weight(1f).fillMaxWidth())
-                    1 -> HourlyTab(weather, Modifier.weight(1f).fillMaxWidth())
-                    2 -> SevenDayTab(weather, Modifier.weight(1f).fillMaxWidth())
+                    0 -> TodayTab(weather, Modifier
+                        .weight(1f)
+                        .fillMaxWidth())
+                    1 -> HourlyTab(weather, Modifier
+                        .weight(1f)
+                        .fillMaxWidth())
+                    2 -> SevenDayTab(weather, Modifier
+                        .weight(1f)
+                        .fillMaxWidth())
                 }
             }
         }
@@ -101,10 +111,14 @@ private fun TodayTab(weather: Weather, modifier: Modifier = Modifier) {
         // Stats grid
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                StatRow("Time", current.time.format((timeFmt)))
                 StatRow("Humidity", "${current.humidityPercent}%")
-                StatRow("Wind", "${current.windMph.toInt()} ${units.wind}")
+                StatRow("Wind", formatWind(current.windMph, current.windKph, units))
                 StatRow("Sunrise", current.sunrise.format(timeFmt))
                 StatRow("Sunset", current.sunset.format(timeFmt))
+                StatRow("Feels like", formatTemp(current.feelsLikeF, current.feelsLikeC, units))
+                StatRow("Sunset", current.sunset.format(timeFmt))
+
                 // Add more as needed (feels like, etc.)
             }
         }

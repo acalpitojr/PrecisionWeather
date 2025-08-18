@@ -4,14 +4,12 @@ import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.morningday.precisionweather.presentation.screens.detailsscreen.DetailsRoute
 import com.morningday.precisionweather.presentation.screens.mainscreen.HomeRoute
-import com.morningday.precisionweather.presentation.screens.mainscreen.HomeScreen
 import com.morningday.precisionweather.presentation.viewmodel.WeatherViewModel
 
 @SuppressLint("UnrememberedGetBackStackEntry")
@@ -44,7 +42,6 @@ fun MyApp() {
                 )
             }
         }
-
     }
 
 }
