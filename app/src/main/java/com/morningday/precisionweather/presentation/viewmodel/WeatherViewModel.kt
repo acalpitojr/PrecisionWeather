@@ -3,7 +3,7 @@ package com.morningday.precisionweather.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.morningday.precisionweather.domain.WeatherRepositoryInterface
-import com.morningday.precisionweather.presentation.screens.mainscreen.MainScreenUiState
+import com.morningday.precisionweather.presentation.screens.WeatherUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,12 +13,12 @@ import kotlinx.coroutines.sync.Mutex
 import javax.inject.Inject
 
 @HiltViewModel
-class MainScreenViewModel @Inject constructor(
+class WeatherViewModel @Inject constructor(
     private val weatherRepo: WeatherRepositoryInterface
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(MainScreenUiState())
-    val uiState: StateFlow<MainScreenUiState> = _uiState
+    private val _uiState = MutableStateFlow(WeatherUiState())
+    val uiState: StateFlow<WeatherUiState> = _uiState
 
     private val fetchWeatherMutex = Mutex()
 

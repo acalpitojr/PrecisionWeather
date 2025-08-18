@@ -13,8 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.morningday.precisionweather.presentation.screens.mainscreen.HomeScreen
-import com.morningday.precisionweather.presentation.viewmodel.MainScreenViewModel
+import com.morningday.precisionweather.presentation.MyApp
+import com.morningday.precisionweather.presentation.screens.detailsscreen.DetailsScreen
+
 import com.morningday.precisionweather.ui.theme.PrecisionWeatherTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -24,21 +25,26 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val viewmodel: MainScreenViewModel = viewModel()
+
 
             PrecisionWeatherTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    /*Greeting(
+                MyApp()
+               /* Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    *//*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
-                    )*/
-                    HomeScreen(
+                    )*//*
+                    *//*HomeScreen(
                         state = viewmodel.uiState.collectAsStateWithLifecycle().value,
                         onRefresh = { } ,
                         onSeeDetails = { }
+                    )*//*
+                    DetailsScreen(
+                        state = viewmodel.uiState.collectAsStateWithLifecycle().value,
+                        onBack = { }
                     )
                     //MainScreen(viewmodel)
-                }
+                }*/
             }
         }
     }
@@ -60,8 +66,3 @@ fun GreetingPreview() {
     }
 }
 
-@Composable
-fun MainScreen(viewModel: MainScreenViewModel){
-    val uiState = viewModel.uiState.collectAsStateWithLifecycle()
-    Text("$uiState")
-}

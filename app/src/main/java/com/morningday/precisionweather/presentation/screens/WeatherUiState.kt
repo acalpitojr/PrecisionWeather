@@ -1,8 +1,8 @@
-package com.morningday.precisionweather.presentation.screens.mainscreen
+package com.morningday.precisionweather.presentation.screens
 
 import com.morningday.precisionweather.domain.model.Weather
 
-data class MainScreenUiState(
+data class WeatherUiState(
     val weather: Weather? = null,
     val isLoading:Boolean = false
 )
