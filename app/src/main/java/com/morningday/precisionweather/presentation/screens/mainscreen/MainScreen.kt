@@ -29,6 +29,7 @@ import com.morningday.precisionweather.domain.model.*
 import com.morningday.precisionweather.presentation.composables.HourlyRow
 import com.morningday.precisionweather.presentation.screens.WeatherUiState
 import com.morningday.precisionweather.presentation.screens.detailsscreen.Daily7DayRow
+import com.morningday.precisionweather.presentation.util.animatedConditionCardColors
 import com.morningday.precisionweather.presentation.util.formatTemp
 import java.time.format.DateTimeFormatter
 
@@ -133,7 +134,11 @@ fun CurrentCard(
     weather: Weather?,
     isLoading: Boolean
 ) {
-    Card(Modifier.fillMaxWidth()) {
+    val icon = weather?.current?.icon
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = animatedConditionCardColors(icon)
+    ) {
         Column(
             modifier = Modifier.padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

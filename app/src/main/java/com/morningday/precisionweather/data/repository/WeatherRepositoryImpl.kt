@@ -96,6 +96,19 @@ class WeatherRepositoryImpl: WeatherRepositoryInterface {
         val baseF = Random.nextInt(60, 106)
         val feelsF = (baseF + Random.nextInt(-4, 5)).coerceIn(40, 120)
 
+        // Pick a matching pair once
+        val (cond, iconCode) = listOf(
+            "Sunny" to "sunny",
+            "Partly cloudy" to "partly_cloudy",
+            "Cloudy" to "cloudy",
+            "Rain" to "rain",
+            "Thunderstorms" to "thunder"
+        ).random()
+
+
+        val mph = windMph()
+        val kph = (mph * 1.609).toInt()
+
         val fakeResponse = WeatherResponse(
             location = Location(
                 name = "San Tan Valley, AZ",
@@ -109,11 +122,11 @@ class WeatherRepositoryImpl: WeatherRepositoryInterface {
                 temp_c = f2c(baseF),
                 feels_like_f = feelsF,
                 feels_like_c = f2c(feelsF),
-                condition = if (baseF % 2 == 0) "Sunny" else "Partly cloudy",
-                icon = iconFor(baseF),
+                condition = cond,          // ← from pair
+                icon = iconCode,           // ← from pair
                 humidity = humidity(),
-                wind_mph = windMph(),
-                wind_kph = (windMph() * 1.609).toInt(),
+                wind_mph = mph,            // ← consistent mph/kph
+                wind_kph = kph,
                 sunrise = iso.format(now.withHour(5).withMinute(36).withSecond(0)),
                 sunset = iso.format(now.withHour(19).withMinute(18).withSecond(0))
             ),
