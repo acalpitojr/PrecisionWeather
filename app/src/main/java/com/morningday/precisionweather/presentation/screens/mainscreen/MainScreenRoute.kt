@@ -11,10 +11,13 @@ import com.morningday.precisionweather.presentation.audio.WeatherSoundPlayer
 import com.morningday.precisionweather.presentation.viewmodel.WeatherViewModel
 
 @Composable
-fun HomeRoute(viewModel: WeatherViewModel, navToDetails: ()->Unit) {
+fun HomeRoute(viewModel: WeatherViewModel, navToDetails: () -> Unit) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(Unit) { viewModel.getCurrentWeather() }
+    LaunchedEffect(Unit) {
+        //viewModel.getCurrentWeather()
+        viewModel.fetchCurrentWeather() //trying using a flow instead of a mutex
+    }
 
     //for sound
     val context = LocalContext.current
@@ -30,7 +33,10 @@ fun HomeRoute(viewModel: WeatherViewModel, navToDetails: ()->Unit) {
 
     HomeScreen(
         state = uiState.value,
-        onRefresh = { viewModel.getCurrentWeather() },
+        onRefresh = {
+            //viewModel.getCurrentWeather()
+            viewModel.fetchCurrentWeather() //trying to use a flow instead of a mutex to control api calls
+        },
         onSeeDetails = navToDetails
     )
 }
