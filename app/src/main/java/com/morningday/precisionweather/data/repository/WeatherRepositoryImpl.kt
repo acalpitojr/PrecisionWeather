@@ -26,8 +26,7 @@ class WeatherRepositoryImpl: WeatherRepositoryInterface {
         //create a fake response using this fake data that would have been returned from a live api
         //on a real failure, we could throw an exception that a VM would have to catch.
 
-        //lets create a random temp so we can see data change as it would if we had a live api
-        val temp = random()
+
         val fakeResponse = WeatherResponse(
             location = Location(
                 name = "San Tan Valley, AZ",
