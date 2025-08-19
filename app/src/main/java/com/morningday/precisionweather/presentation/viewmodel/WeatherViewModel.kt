@@ -28,7 +28,6 @@ class WeatherViewModel @Inject constructor(
     }
 
 
-
     fun getCurrentWeather() {
         viewModelScope.launch {
             if (fetchWeatherMutex.tryLock()) {

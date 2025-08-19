@@ -10,12 +10,10 @@ import com.morningday.precisionweather.data.datasource.remote.model.toDomain
 import com.morningday.precisionweather.domain.WeatherRepositoryInterface
 import com.morningday.precisionweather.domain.model.Weather
 import kotlinx.coroutines.delay
-import retrofit2.Response
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.random.Random
-import kotlin.uuid.Uuid.Companion.random
 
 
 /*TODO Use a live API by injecting Retrofit,
